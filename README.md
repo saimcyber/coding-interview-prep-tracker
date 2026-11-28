@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PrepTrack — Coding Interview Prep Tracker
 
-## Getting Started
+**CS4032 Web Programming — Assignment 3 (Next.js Frontend)**
 
-First, run the development server:
+| | |
+|---|---|
+| Group | G__ |
+| Topic | #28 — Coding Interview Prep Tracker (Education) |
+
+| Member | Roll number |
+|---|---|
+| Saim Zaib | 24I-2023 |
+| Abdullah Sajid | 24I-____ |
+| Muhammad Amish | 24I-____ |
+
+## About the app
+
+PrepTrack helps students prepare for coding interviews. It lists 24 classic interview problems grouped by topic and difficulty, where each problem has a detail page with its statement, examples, constraints and hints. Students can mark problems as solved, follow their progress per topic and difficulty, and book a mock interview through a validated form.
+
+This is a frontend-only project. All data is mock data in `data/`, and "server" actions such as marking solved or booking an interview only update React state and show a confirmation.
+
+## Tech stack
+
+- Next.js 16 (App Router) + React 19
+- TypeScript
+- Tailwind CSS v4
+
+## How to run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. To check a production build, run `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | What it shows |
+|---|---|
+| `/` | Home page: hero, problem stats, topic cards and featured problems |
+| `/problems` | All problems with search by title, topic filter, difficulty filter and sort |
+| `/problems/[id]` | Dynamic route: one problem's statement, examples, constraints, hints and a "mark solved" button. Unknown IDs show the 404 page |
+| `/progress` | Progress dashboard: solved count, progress bars per difficulty and per topic, solved list |
+| `/mock-interview` | Mock interview booking form with client-side validation and a confirmation summary |
+| `/about` | What the app is for, how it works and the team |
+| any other URL | Custom 404 page (`app/not-found.tsx`) |
 
-## Learn More
+## Folder structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/          routes (layout, pages, loading and not-found)
+components/   reusable typed components
+data/         mock data (problems and topics)
+types/        TypeScript types for the data
+public/       topic icons and team avatars
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contributions
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Member | Pages | Components / other work |
+|---|---|---|
+| Saim Zaib | `/` (Home), `/about`, `not-found.tsx`, root `layout.tsx` | Project setup, types and mock data, `Navbar`, `Footer`, `Button`, `Badge`, `SectionHeading`, `StatCard`, `TopicCard`, `ProblemCard`, README |
+| Abdullah Sajid | `/problems`, `/problems/[id]`, `problems/loading.tsx` | `SearchBar`, `FilterSelect`, `ProblemExplorer`, `HintReveal` |
+| Muhammad Amish | `/progress`, `/mock-interview` | `ProgressProvider`, `MarkSolvedButton`, `ProgressBar`, `ProgressDashboard`, `FormField`, `InterviewForm` |
 
-## Deploy on Vercel
+## Links
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- GitHub repository: https://github.com/saimcyber/coding-interview-prep-tracker
+- Video demo: _add link here_
+- Live demo (Vercel): _add link here_
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## AI tools used
+
+Claude was used as a coding assistant for planning the structure and for help writing and reviewing parts of the code. Each member has reviewed and can explain the code for their own part.
