@@ -10,7 +10,7 @@ import { problems, getProblemsByTopic, countByDifficulty, getProblemById } from 
 import { Problem } from "@/types";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: "PrepTrack · Coding Interview Prep Tracker",
   description: "Practise coding interview problems by topic and difficulty and track what you have solved.",
 };
 
