@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Group | G__ |
+| Group | G20 |
 | Topic | #28 — Coding Interview Prep Tracker (Education) |
 
 | Member | Roll number |
