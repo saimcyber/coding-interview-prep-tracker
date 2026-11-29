@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ProblemExplorer from "@/components/ProblemExplorer";
 import { problems } from "@/data/problems";
+import { getTopicBySlug } from "@/data/topics";
 
 export const metadata: Metadata = {
   title: "Problems",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
 export default async function ProblemsPage({ searchParams }: PageProps<"/problems">) {
   // the topic cards on the home page link here with ?topic=arrays etc.
   const { topic } = await searchParams;
-  const initialTopic = typeof topic === "string" ? topic : "all";
+  // ignore topics that do not exist, like ?topic=abc
+  const initialTopic = typeof topic === "string" && getTopicBySlug(topic) ? topic : "all";
 
   return (
     <>

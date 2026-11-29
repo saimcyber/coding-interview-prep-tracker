@@ -4,7 +4,8 @@ import Badge from "@/components/Badge";
 import Button from "@/components/Button";
 import HintReveal from "@/components/HintReveal";
 import MarkSolvedButton from "@/components/MarkSolvedButton";
-import { problems, getProblemById } from "@/data/problems";
+import ProblemCard from "@/components/ProblemCard";
+import { problems, getProblemById, getProblemsByTopic } from "@/data/problems";
 import { getTopicBySlug } from "@/data/topics";
 
 // build one page for every problem id
@@ -32,6 +33,7 @@ export default async function ProblemDetailPage({ params }: PageProps<"/problems
   }
 
   const topic = getTopicBySlug(problem.topic);
+  const related = getProblemsByTopic(problem.topic).filter((p) => p.id !== problem.id);
 
   return (
     <>
@@ -97,15 +99,26 @@ export default async function ProblemDetailPage({ params }: PageProps<"/problems
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-bold text-slate-900">Constraints</h2>
-          <ul className="mt-4 space-y-2">
-            {problem.constraints.map((constraint) => (
-              <li key={constraint} className="rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-600">
-                {constraint}
-              </li>
-            ))}
-          </ul>
+        <div className="space-y-6">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-lg font-bold text-slate-900">Constraints</h2>
+            <ul className="mt-4 space-y-2">
+              {problem.constraints.map((constraint) => (
+                <li key={constraint} className="rounded-lg bg-slate-50 px-3 py-2 font-mono text-xs text-slate-600">
+                  {constraint}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-lg font-bold text-slate-900">More in {topic?.name}</h2>
+            <div className="mt-4 space-y-4">
+              {related.map((p) => (
+                <ProblemCard key={p.id} problem={p} showSummary={false} />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>
