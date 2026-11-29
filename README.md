@@ -68,7 +68,7 @@ public/       topic icons and team avatars
 
 - GitHub repository: https://github.com/saimcyber/coding-interview-prep-tracker
 - Video demo: _add link here_
-- Live demo (Vercel): _add link here_
+- Live demo (Vercel): https://coding-interview-prep-tracker-zeta.vercel.app
 
 ## AI tools used
 
