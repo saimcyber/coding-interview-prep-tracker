@@ -10,8 +10,8 @@
 | Member | Roll number |
 |---|---|
 | Saim Zaib | 24I-2023 |
-| Abdullah Sajid | 24I-____ |
-| Muhammad Amish | 24I-____ |
+| Abdullah Sajid | 24I-2101 |
+| Muhammad Amish | 24I-2099 |
 
 ## About the app
 
